@@ -1,6 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace AdventOfCode2026;
+﻿namespace AdventOfCode2026;
 
 internal class Day02 : BaseDay<long>
 {
