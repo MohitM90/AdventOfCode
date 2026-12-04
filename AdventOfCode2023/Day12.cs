@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Numerics;
 using System.Text.RegularExpressions;
 
-namespace AdventOfCode;
+namespace AdventOfCode2023;
 
 internal class Day12
 {

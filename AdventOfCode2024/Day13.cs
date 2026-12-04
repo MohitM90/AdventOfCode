@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
 
 internal class Day13 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n\r\n")
+        var inputs = data.Split("\r\n\r\n")
             .Select(x => Regex.Match(x, @"Button A: X\+(?<Ax>\d+), Y\+(?<Ay>\d+)\r\n" +
                                         @"Button B: X\+(?<Bx>\d+), Y\+(?<By>\d+)\r\n" +
                                         @"Prize: X=(?<Px>\d+), Y=(?<Py>\d+)"))
@@ -42,10 +36,10 @@ internal class Day13 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n\r\n")
+        var inputs = data.Split("\r\n\r\n")
             .Select(x => Regex.Match(x, @"Button A: X\+(?<Ax>\d+), Y\+(?<Ay>\d+)\r\n" +
                                         @"Button B: X\+(?<Bx>\d+), Y\+(?<By>\d+)\r\n" +
                                         @"Prize: X=(?<Px>\d+), Y=(?<Py>\d+)"))

@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
 
 internal partial class Day08 : BaseDay<long>
 {
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n");
+        var inputs = data.Split("\r\n");
         ILookup<char, Point> antennas = GetAntennaPositions(inputs);
         char[,] antinodeMap = new char[inputs[0].Length, inputs.Length];
         foreach (var antenna in antennas)
@@ -32,10 +27,10 @@ internal partial class Day08 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n");
+        var inputs = data.Split("\r\n");
         ILookup<char, Point> antennas = GetAntennaPositions(inputs);
         char[,] antinodeMap = new char[inputs[0].Length, inputs.Length];
         foreach (var antenna in antennas)

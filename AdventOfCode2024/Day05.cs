@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
 
 internal class Day05 : BaseDay<long>
 {
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         int answer = 0;
-        var inputs = Input.Split("\r\n\r\n");
+        var inputs = data.Split("\r\n\r\n");
 
         var rules = inputs[0].Split("\r\n")
             .Select(r => r.Split('|'));
@@ -33,10 +28,10 @@ internal class Day05 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         int answer = 0;
-        var inputs = Input.Split("\r\n\r\n");
+        var inputs = data.Split("\r\n\r\n");
 
         var rules = inputs[0].Split("\r\n")
             .Select(r => r.Split('|'));

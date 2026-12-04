@@ -1,21 +1,14 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
+
 internal class Day16 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var map = Input.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
+        var map = data.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
 
         Tile t = FindEndTilePathScore(map).First();
 
@@ -24,10 +17,10 @@ internal class Day16 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var map = Input.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
+        var map = data.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
 
         var tiles = FindEndTilePathScore(map);
 

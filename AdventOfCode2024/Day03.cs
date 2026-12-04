@@ -1,30 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
 
 internal class Day03 : BaseDay<long>
 {
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         int answer = 0;
 
-        var inputs = Regex.Matches(Input, "mul\\((\\d{1,3}),(\\d{1,3})\\)");
+        var inputs = Regex.Matches(data, "mul\\((\\d{1,3}),(\\d{1,3})\\)");
 
         answer = inputs.Select(m => int.Parse(m.Groups[1].Value) * int.Parse(m.Groups[2].Value)).Sum();
 
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         int answer = 0;
 
-        var inputs = Regex.Matches("do()" + Input, "do\\(\\).*?(?:mul\\(\\d{1,3},\\d{1,3}\\)).*?(?:don't\\(\\)|$)", RegexOptions.Singleline);
+        var inputs = Regex.Matches("do()" + data, "do\\(\\).*?(?:mul\\(\\d{1,3},\\d{1,3}\\)).*?(?:don't\\(\\)|$)", RegexOptions.Singleline);
 
         foreach (Match m in inputs)
         {

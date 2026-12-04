@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using AdventOfCode.Core;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
+
 internal class Day20 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var map = Input.Split("\r\n")
+        var map = data.Split("\r\n")
             .Select((row, y) =>
                 row.Select((column, x) =>
                     new Tile(column, new(x, y)))
@@ -35,10 +29,10 @@ internal class Day20 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var map = Input.Split("\r\n")
+        var map = data.Split("\r\n")
             .Select((row, y) => 
                 row.Select((column, x) => 
                     new Tile(column, new(x, y)))

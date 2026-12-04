@@ -1,9 +1,6 @@
-﻿using Google.OrTools.LinearSolver;
-using System;
-using System.Collections.Generic;
+﻿using AdventOfCode.Core;
+using Google.OrTools.LinearSolver;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
 
 namespace AdventOfCode2025;
 

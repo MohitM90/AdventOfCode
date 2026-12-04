@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Numerics;
-using System.Text;
+﻿using System.Text;
 
-namespace AdventOfCode2025;
+namespace AdventOfCode.Core;
 
-internal static class Extensions
+public static class Extensions
 {
     public static int Modulo(this int a, int b)
     {

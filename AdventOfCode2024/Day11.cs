@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
+
 internal class Day11 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var inputs = Input.Split(" ").Select(x => (long.Parse(x), 1l));
+        var inputs = data.Split(" ").Select(x => (long.Parse(x), 1l));
 
 
         for (int i = 0; i < 25; i++)
@@ -28,10 +23,10 @@ internal class Day11 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var inputs = Input.Split(" ").Select(x => (long.Parse(x), 1L));
+        var inputs = data.Split(" ").Select(x => (long.Parse(x), 1L));
 
         for (int i = 0; i < 75; i++)
         {

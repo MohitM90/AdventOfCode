@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
 
-namespace AdventOfCode2026;
+namespace AdventOfCode.Core;
 
-internal abstract class BaseDay<T>(bool useExample2 = false)
+public abstract class BaseDay<T>(bool useExample2 = false)
 {
     private string Input { get; set; } = File.ReadAllText("input.txt");
     private string ExampleInput { get; set; } = File.ReadAllText("example.txt");

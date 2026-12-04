@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode2026;
+﻿using AdventOfCode.Core;
+
+namespace AdventOfCode2026;
 
 internal class Day02 : BaseDay<long>
 {

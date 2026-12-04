@@ -1,15 +1,15 @@
-﻿using System.Diagnostics;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
 
 internal class Day01 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         int answer = 0;
 
-        var inputs = Input.Split("\r\n").Select(s => s.Split("   "));
+        var inputs = data.Split("\r\n").Select(s => s.Split("   "));
         var list1 = inputs.Select(s => int.Parse(s[0]));
         var list2 = inputs.Select(s => int.Parse(s[1]));
         list1 = list1.Order();
@@ -20,11 +20,11 @@ internal class Day01 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         int answer = 0;
 
-        var inputs = Input.Split("\r\n").Select(s => s.Split("   "));
+        var inputs = data.Split("\r\n").Select(s => s.Split("   "));
         var list1 = inputs.Select(s => int.Parse(s[0]));
         var list2 = inputs.Select(s => int.Parse(s[1]));
         list1 = list1.Order();

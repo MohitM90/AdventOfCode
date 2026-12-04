@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.Design.Serialization;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2026;
 

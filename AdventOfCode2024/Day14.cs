@@ -1,20 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
+
 internal class Day14 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n")
+        var inputs = data.Split("\r\n")
             .Select(x => Regex.Match(x, @"p=(?<px>\d+),(?<py>\d+) v=(?<vx>-?\d+),(?<vy>-?\d+)"))
             .Select(x => new Robot(
                 new Point(
@@ -64,10 +59,10 @@ internal class Day14 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var inputs = Input.Split("\r\n")
+        var inputs = data.Split("\r\n")
             .Select(x => Regex.Match(x, @"p=(?<px>\d+),(?<py>\d+) v=(?<vx>-?\d+),(?<vy>-?\d+)"))
             .Select(x => new Robot(
                 new Point(

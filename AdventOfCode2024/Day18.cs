@@ -1,21 +1,14 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
+
 internal class Day18 : BaseDay<string>
 {
 
-    public override string Puzzle1()
+    public override async Task<string> Puzzle1(string data)
     {
         long answer = 0;
-        var input = Input.Split("\r\n").Select(x => x.Split(",").Select(y => int.Parse(y)).ToArray());
+        var input = data.Split("\r\n").Select(x => x.Split(",").Select(y => int.Parse(y)).ToArray());
         int[,] map = new int[71,71];
         foreach (var line in input.Take(1024))
         {
@@ -37,10 +30,10 @@ internal class Day18 : BaseDay<string>
         return $"{answer}";
     }
 
-    public override string Puzzle2()
+    public override async Task<string> Puzzle2(string data)
     {
         string answer = "";
-        var input = Input.Split("\r\n").Select(x => x.Split(",").Select(y => int.Parse(y)).ToArray())
+        var input = data.Split("\r\n").Select(x => x.Split(",").Select(y => int.Parse(y)).ToArray())
             .Select(x => new Position(x[0], x[1]))
             .ToArray();
         int[,] map = new int[71, 71];

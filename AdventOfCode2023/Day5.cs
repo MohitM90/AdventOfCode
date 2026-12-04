@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace AdventOfCode;
+namespace AdventOfCode2023;
 internal class Day5
 {
     private static readonly bool real = true;

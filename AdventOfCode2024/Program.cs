@@ -2,5 +2,5 @@
 Console.OutputEncoding = System.Text.Encoding.Unicode;
 
 
-new Day21().Run();
+await new Day21().RunAsync();
 Console.ReadKey();

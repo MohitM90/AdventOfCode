@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics.Metrics;
-using System.Text;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2025;
 

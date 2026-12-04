@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
+
 internal class Day17 : BaseDay<string>
 {
 
-    public override string Puzzle1()
+    public override async Task<string> Puzzle1(string data)
     {
         string answer = "";
-        var input = Regex.Match(Input,
+        var input = Regex.Match(data,
             "Register A: (?<a>\\d+)\r\n" +
             "Register B: (?<b>\\d+)\r\n" +
             "Register C: (?<c>\\d+)\r\n\r\n" +
@@ -31,10 +25,10 @@ internal class Day17 : BaseDay<string>
         return answer;
     }
 
-    public override string Puzzle2()
+    public override async Task<string> Puzzle2(string data)
     {
         string answer = "";
-        var input = Regex.Match(Input,
+        var input = Regex.Match(data,
             "Register A: (?<a>\\d+)\r\n" +
             "Register B: (?<b>\\d+)\r\n" +
             "Register C: (?<c>\\d+)\r\n\r\n" +

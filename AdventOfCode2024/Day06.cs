@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
 
 internal class Day06 : BaseDay<long>
 {
-    public override async Task<long> Puzzle1Async()
+    public override async Task<long> Puzzle1(string data)
     {
         int answer = 0;
-        var map = Input.Split("\r\n").Select(s => s.ToCharArray());
+        var map = data.Split("\r\n").Select(s => s.ToCharArray());
         var traversedMap = MoveGuard(map.ToArray());
 
         foreach (var c in traversedMap)
@@ -27,10 +22,10 @@ internal class Day06 : BaseDay<long>
         return answer;
     }
 
-    public override async Task<long> Puzzle2Async()
+    public override async Task<long> Puzzle2(string data)
     {
         int answer = 0;
-        var map = Input.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
+        var map = data.Split("\r\n").Select(s => s.ToCharArray()).ToArray();
         var traversedMap = MoveGuard(map);
         var startingPosos = FindStartPosition(map);
 

@@ -1,21 +1,14 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
+
 internal class Day22 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var input = Input.Split("\r\n").Select(x => long.Parse(x));
+        var input = data.Split("\r\n").Select(x => long.Parse(x));
 
         foreach (var seed in input)
         {
@@ -30,10 +23,10 @@ internal class Day22 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var input = Input.Split("\r\n").Select(x => long.Parse(x));
+        var input = data.Split("\r\n").Select(x => long.Parse(x));
         List<List<long>> prices = [];
         List<Dictionary<(long A, long B, long C, long D), long>> changeSequences = [];
         foreach (var seed in input)

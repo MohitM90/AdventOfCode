@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdventOfCode;
+namespace AdventOfCode2023;
 internal class Day7
 {
     internal static int PuzzleB(string input)

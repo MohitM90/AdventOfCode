@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode2025;
+﻿namespace AdventOfCode.Core;
 
 internal class Template : BaseDay<long>
 {

@@ -1,31 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AdventOfCode.Core;
 
 namespace AdventOfCode2024;
+
 internal class Day09 : BaseDay<long>
 {
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var inputs = Input.Chunk(2).ToArray();
+        var inputs = data.Chunk(2).ToArray();
 
         answer = CalculateChecksum(inputs);
 
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        if (Input.Length % 2 != 0)
+        if (data.Length % 2 != 0)
         {
-            Input += "0";
+            data += "0";
         }
-        var inputs = Input.Chunk(2).ToArray();
+        var inputs = data.Chunk(2).ToArray();
 
         answer = CalculateChecksumWithoutDefrag(inputs);
 

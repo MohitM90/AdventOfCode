@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace AdventOfCode;
+namespace AdventOfCode2023;
 internal class Day3
 {
     internal static int PuzzleDay3a(string input)

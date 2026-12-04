@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
+﻿using AdventOfCode.Core;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace AdventOfCode2024;
+
 internal class Day19 : BaseDay<long>
 {
 
-    public override long Puzzle1()
+    public override async Task<long> Puzzle1(string data)
     {
         long answer = 0;
-        var input = Input.Split("\r\n\r\n");
+        var input = data.Split("\r\n\r\n");
 
         var rules = input[0].Split(", ").ToList();
         List<string> rulesFiltered = FilterRules(rules);
@@ -25,10 +19,10 @@ internal class Day19 : BaseDay<long>
         return answer;
     }
 
-    public override long Puzzle2()
+    public override async Task<long> Puzzle2(string data)
     {
         long answer = 0;
-        var input = Input.Split("\r\n\r\n");
+        var input = data.Split("\r\n\r\n");
 
         var rules = input[0].Split(", ").OrderBy(s => s.Length).ToList();
         List<string> matchRules = FilterRules(rules);
