@@ -6,10 +6,7 @@ internal class Day05 : BaseDay<long>
 {
     public override async Task<long> Puzzle1(string data)
     {
-        var inputs = data.Split(" ").ToList();
-        inputs.Prepend("");
-
-        long answer = 0;
+        var inputs = data.Split(" ").Prepend("").ToList();
 
         var results = new HashSet<long>();
         for (int x = 0; x < inputs.Count; x++)
@@ -23,8 +20,7 @@ internal class Day05 : BaseDay<long>
             }
         }
 
-        answer = results.Sum();
-
+        long answer = results.Sum();
         return answer;
     }
 
@@ -35,14 +31,14 @@ internal class Day05 : BaseDay<long>
         {
             "0"
         };
-        Press("0", 0, [.. inputs], results);
+        Press("0", [.. inputs], results);
         long answer = results.Sum(long.Parse);
 
 
         return answer;
     }
 
-    private void Press(string input, int index, List<string> inputs, HashSet<string> results)
+    private static void Press(string input, List<string> inputs, HashSet<string> results)
     {
         for (int i = 0; i < inputs.Count; i++)
         {
@@ -50,13 +46,17 @@ internal class Day05 : BaseDay<long>
             if (!results.Contains(result) && result.Length < 5)
             {
                 results.Add(result);
-                Press(result, i, inputs, results);
+                Press(result, inputs, results);
             }
         }
     }
 
-    private string Process(string input, string op)
+    private static string Process(string input, string op)
     {
+        if (op == "")
+        {
+            return input;
+        }
         if (op == "[bksp]")
         {
             return input.Length > 1 ? input[..^1] : "0";
