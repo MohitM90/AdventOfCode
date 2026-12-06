@@ -94,6 +94,51 @@ public static class Extensions
         return result;
     }
 
+    public static T[,] MirrorHorizontal<T>(this T[,] array)
+    {
+        int rows = array.GetLength(0);
+        int cols = array.GetLength(1);
+        T[,] result = new T[rows, cols];
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                result[i, cols - 1 - j] = array[i, j];
+            }
+        }
+        return result;
+    }
+
+    public static T[,] MirrorVertical<T>(this T[,] array)
+    {
+        int rows = array.GetLength(0);
+        int cols = array.GetLength(1);
+        T[,] result = new T[rows, cols];
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                result[rows - 1 - i, j] = array[i, j];
+            }
+        }
+        return result;
+    }
+
+    public static T[,] Rotate<T>(this T[,] array)
+    {
+        int rows = array.GetLength(0);
+        int cols = array.GetLength(1);
+        T[,] result = new T[cols, rows];
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                result[j, rows - 1 - i] = array[i, j];
+            }
+        }
+        return result;
+    }
+
     public static long[] Add(this long[] array, long bitsToIncrease)
     {
         long[] result = new long[array.Length];

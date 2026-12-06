@@ -8,8 +8,10 @@ public abstract class BaseDay<T>(bool useExample2 = false)
     private string ExampleInput { get; set; } = File.ReadAllText("example.txt");
     private string ExampleInput2 { get; set; } = File.ReadAllText("example2.txt");
 
-    public abstract Task<T> Puzzle1(string data);
-    public abstract Task<T> Puzzle2(string data);
+    public virtual Task<T> Puzzle1(string data) => throw new NotImplementedException();
+    public virtual Task<T> Puzzle1(string data, bool isExample) => Puzzle1(data);
+    public virtual Task<T> Puzzle2(string data) => throw new NotImplementedException();
+    public virtual Task<T> Puzzle2(string data, bool isExample) => Puzzle2(data);
 
     public async Task RunAsync()
     {
@@ -21,15 +23,15 @@ public abstract class BaseDay<T>(bool useExample2 = false)
         Console.WriteLine("--------------------------");
         Console.WriteLine("Example Results:");
         Stopwatch sw = Stopwatch.StartNew();
-        Console.WriteLine($"Answer 1: {await Puzzle1(ExampleInput)} (Time: {sw})");
+        Console.WriteLine($"Answer 1: {await Puzzle1(ExampleInput, true)} (Time: {sw})");
         sw.Restart();
-        Console.WriteLine($"Answer 2: {await Puzzle2(useExample2 ? ExampleInput2 : ExampleInput)} (Time: {sw})");
+        Console.WriteLine($"Answer 2: {await Puzzle2(useExample2 ? ExampleInput2 : ExampleInput, true)} (Time: {sw})");
         Console.WriteLine("--------------------------");
         Console.WriteLine("Puzzle Results:");
         sw.Restart();
-        Console.WriteLine($"Answer 1: {await Puzzle1(Input)} (Time: {sw})");
+        Console.WriteLine($"Answer 1: {await Puzzle1(Input, false)} (Time: {sw})");
         sw.Restart();
-        Console.WriteLine($"Answer 2: {await Puzzle2(Input)} (Time: {sw})");
+        Console.WriteLine($"Answer 2: {await Puzzle2(Input, false)} (Time: {sw})");
         Console.WriteLine("--------------------------");
     }
 }
