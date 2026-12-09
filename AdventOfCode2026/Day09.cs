@@ -117,6 +117,64 @@ internal class Day09() : BaseDay<long>(false)
         }
     }
 
+    private Result BuildLoop(char[][] map, (int x, int y) pos, List<(int x, int y)> visited)
+    {
+        var turns = new Queue<(int x, int y)>();
+        if (map[pos.y][pos.x] == 'F')
+        {
+            turns.Enqueue((pos.x + 1, pos.y));
+            turns.Enqueue((pos.x, pos.y + 1));
+        }
+        else if (map[pos.y][pos.x] == '7')
+        {
+            turns.Enqueue((pos.x, pos.y + 1));
+            turns.Enqueue((pos.x - 1, pos.y));
+        }
+        else if (map[pos.y][pos.x] == 'L')
+        {
+            turns.Enqueue((pos.x + 1, pos.y));
+            turns.Enqueue((pos.x, pos.y - 1));
+        }
+        else if (map[pos.y][pos.x] == 'J')
+        {
+            turns.Enqueue((pos.x - 1, pos.y));
+            turns.Enqueue((pos.x, pos.y - 1));
+        }
+        else if (map[pos.y][pos.x] == '|')
+        {
+            turns.Enqueue((pos.x, pos.y + 1));
+            turns.Enqueue((pos.x, pos.y - 1));
+        }
+        else if (map[pos.y][pos.x] == '-')
+        {
+            turns.Enqueue((pos.x + 1, pos.y));
+            turns.Enqueue((pos.x - 1, pos.y));
+        }
+        else if (map[pos.y][pos.x] == '.')
+        {
+            turns.Enqueue((pos.x + 1, pos.y));
+            turns.Enqueue((pos.x, pos.y + 1));
+            turns.Enqueue((pos.x - 1, pos.y));
+            turns.Enqueue((pos.x, pos.y - 1));
+        }
+
+        while (turns.Count > 0)
+        {
+            var nextPos = turns.Dequeue();
+            if (visited.Contains(nextPos))
+            {
+                continue;
+            }
+            visited.Add(nextPos);
+            var result = BuildLoop(map, nextPos, visited);
+            if (result == Result.False)
+            {
+                visited.Remove(nextPos);
+            }
+        }
+
+    }
+
     private static long GetCosts(char[][] map)
     {
         var costs = new Dictionary<char, int>
